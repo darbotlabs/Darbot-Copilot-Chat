@@ -2,6 +2,10 @@
 
 A powerful, enterprise-ready AI chat application built on Microsoft [Semantic Kernel](https://github.com/microsoft/semantic-kernel) with integrated Model Context Protocol (MCP) support. This application enables seamless integration with external AI services and supports multi-user collaborative AI conversations.
 
+> **Documentation:** Start with the [repository documentation hub](docs/index.html) for a
+> previewable landing page, verified setup and architecture, configuration, APIs, workflows,
+> source evidence, and troubleshooting.
+
 ## 🚀 Features
 
 - **Multi-User Chat**: Real-time collaborative AI conversations
@@ -44,9 +48,9 @@ The application consists of three main components:
 
 # Recent Updates
 
-## Backend Upgrades (.NET 9)
+## Backend Framework Status (.NET 8)
 
-**Framework Upgrade**: Migrated all main projects from .NET 8.0 to .NET 9.0 for enhanced performance and latest features:
+**Current framework target**: The main projects currently target .NET 8.0:
 - `webapi/CopilotChatWebApi.csproj`
 - `shared/CopilotChatShared.csproj`
 - `memorypipeline/CopilotChatMemoryPipeline.csproj`
@@ -55,10 +59,8 @@ The application consists of three main components:
 
 **Azure Functions Compatibility**: Azure Functions projects remain on .NET 8.0 due to platform limitations.
 
-**Infrastructure Updates**:
-- Updated deployment scripts (`package-webapi.sh`, `package-webapi.ps1`) to target .NET 9
-- Upgraded Docker base images to .NET 9 SDK and runtime
-- Enhanced build compatibility and performance optimizations
+The checked-in framework and build configuration are the authoritative source; project
+files and CI workflows currently use `net8.0` or `8.0.x`.
 
 ## Frontend Transformation (Retro Cyber Modern Theme)
 
@@ -86,13 +88,14 @@ The application consists of three main components:
 - Maintained responsive design across all device sizes
 - Zero build errors with modern tooling
 
-✅ **Validation**: Both backend (.NET 9) and frontend (React + Fluent UI v2) build successfully with all cyberpunk styling rendering correctly.
+The checked-in CI workflows exercise the backend and frontend builds. Run the documented
+build, format, and lint commands locally before contributing changes.
 
 # Requirements
 
 You will need the following items to run the sample:
 
-- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) _(via Setup install.\* script)_
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) _(the checked-in projects target .NET 8)_
 - [Node.js](https://nodejs.org/en/download) _(via Setup install.\* script)_
 - [Yarn](https://classic.yarnpkg.com/docs/install) _(via Setup install.\* script)_
 - [Git](https://www.git-scm.com/downloads)
@@ -122,7 +125,9 @@ You will need the following items to run the sample:
    .\Install.ps1
    ```
 
-   > NOTE: This script will install `Chocolatey`, `dotnet-9.0-sdk`, `nodejs`, and `yarn`.
+   > NOTE: This script installs prerequisites with Chocolatey, including `nodejs` and
+   > `yarn`. Review `Install.ps1` before running it because installer package choices can
+   > differ from the project's target framework.
 
    > NOTE: If you receive an error that the script is not digitally signed or cannot execute on the system, you may need to [change the execution policy](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.3#change-the-execution-policy) (see list of [policies](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.3#powershell-execution-policies) and [scopes](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.3#execution-policy-scope)) or [unblock the script](https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-executionpolicy?view=powershell-7.3#example-4-unblock-a-script-to-run-it-without-changing-the-execution-policy).
 
@@ -181,7 +186,8 @@ You will need the following items to run the sample:
    ./install-apt.sh
    ```
 
-   > NOTE: This script uses `apt` to install `dotnet-sdk-9.0`, `nodejs`, and `yarn`.
+   > NOTE: Review `install-apt.sh` before running it; it currently installs
+   > `dotnet-sdk-9.0`, `nodejs`, and `yarn`. The checked-in project files target .NET 8.
 
    **macOS**
 
@@ -458,6 +464,7 @@ This project includes comprehensive documentation for production deployment and 
 
 | Guide | Description |
 | ----- | ----------- |
+| [Documentation Hub](docs/index.html) | Previewable repository-owned landing page with verified setup, architecture, APIs, workflows, and source evidence |
 | [Browser Integration Guide](BROWSER_GUIDE.md) | Complete guide for using the integrated Chrome browser with MCP automation |
 | [MCP Integration Guide](MCP_GUIDE.md) | Model Context Protocol setup, configuration, and usage |
 | [Production Deployment Guide](PRODUCTION.md) | Enterprise deployment, security, and scaling considerations |
