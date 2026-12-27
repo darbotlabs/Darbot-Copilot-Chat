@@ -88,8 +88,8 @@ files and CI workflows currently use `net8.0` or `8.0.x`.
 - Maintained responsive design across all device sizes
 - Zero build errors with modern tooling
 
-✅ **Validation**: The backend (.NET 8) and frontend (React + Fluent UI v2) build
-successfully with the checked-in project configuration.
+The checked-in CI workflows exercise the backend and frontend builds. Run the documented
+build, format, and lint commands locally before contributing changes.
 
 # Requirements
 
